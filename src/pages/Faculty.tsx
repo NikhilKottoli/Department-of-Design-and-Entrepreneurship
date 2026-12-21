@@ -7,6 +7,7 @@ interface FacultyMember {
   designation: string
   department: string
   image: string
+  cv?: string
 }
 
 function FacultyCard({ member }: { member: FacultyMember }) {
@@ -32,6 +33,15 @@ function FacultyCard({ member }: { member: FacultyMember }) {
         <h3 className="faculty-card__name">{member.name}</h3>
         <p className="faculty-card__designation">{member.designation}</p>
         <p className="faculty-card__dept">{member.department}</p>
+        {member.cv && (
+          <a
+            href={member.cv}
+            download
+            className="faculty-card__cv"
+          >
+            Download CV
+          </a>
+        )}
       </div>
     </div>
   )
